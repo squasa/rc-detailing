@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="10" fill="#10161D"/>
+  <path d="M10 18H54" stroke="#0A52B8" stroke-width="5"/>
+  <text x="12" y="46" fill="#ECEFF2" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="26" letter-spacing="-1">RC</text>
+</svg>

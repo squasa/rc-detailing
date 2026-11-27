@@ -1,0 +1,1530 @@
+/* RC Detailing — Dual Fulfillment, Diamond Bar 57/60 Corridor, Coachbuilder Booking Sheet, Dispatch Drawer & Footer */
+
+.rc-section {
+  padding-block: clamp(3rem, 6vw, 5.25rem);
+  border-top: 1px solid var(--line-crisp);
+}
+
+.rc-section-head {
+  display: grid;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+.rc-section-title {
+  font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+  line-height: 1.03;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+  max-width: 26ch;
+}
+
+.rc-section-lead {
+  color: var(--ink-secondary);
+  font-size: 1.03rem;
+  max-width: 64ch;
+  margin-bottom: 0;
+}
+
+/* Shared Buttons & Controls */
+.rc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.78rem 1.35rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.rc-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.rc-btn-primary {
+  background-color: var(--tape-cobalt);
+  border-color: var(--tape-cobalt);
+  color: #ffffff;
+}
+
+.rc-btn-primary:hover:not(:disabled) {
+  background-color: var(--tape-cobalt-hover);
+  border-color: var(--tape-cobalt-hover);
+}
+
+.rc-btn-secondary {
+  background-color: var(--bg-panel);
+  border-color: var(--line-strong);
+  color: var(--ink-primary);
+}
+
+.rc-btn-secondary:hover:not(:disabled) {
+  background-color: var(--bg-bay);
+  border-color: var(--ink-secondary);
+}
+
+.rc-btn-ghost {
+  background-color: transparent;
+  border-color: var(--line-crisp);
+  color: var(--ink-secondary);
+}
+
+.rc-btn-ghost:hover:not(:disabled) {
+  background-color: var(--bg-bay);
+  color: var(--ink-primary);
+}
+
+.rc-btn-sm {
+  padding: 0.52rem 0.95rem;
+  font-size: 0.85rem;
+}
+
+.rc-btn-full {
+  width: 100%;
+}
+
+.rc-inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--tape-cobalt);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: underline;
+}
+
+.rc-inline-link:hover {
+  color: var(--tape-cobalt-hover);
+}
+
+.rc-inline-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--tape-cobalt);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* =========================================================
+   1. DualModeSection — Architectural Split Ledger
+   ========================================================= */
+.rc-dual-section {
+  background-color: var(--bg-chalk);
+}
+
+.rc-dual-ledger {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-panel);
+  overflow: hidden;
+  box-shadow: var(--shadow-sheet);
+}
+
+.rc-ledger-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.35rem, 2.5vw, 2rem);
+  gap: var(--space-5);
+  background-color: var(--bg-panel);
+  transition: background-color 160ms ease;
+}
+
+.rc-ledger-col + .rc-ledger-col {
+  border-left: 1px solid var(--line-crisp);
+}
+
+.rc-ledger-col.is-active {
+  background-color: #ffffff;
+  box-shadow: inset 0 0 0 2px var(--tape-cobalt);
+}
+
+.rc-ledger-col-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--line-crisp);
+}
+
+.rc-ledger-col-title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.rc-ledger-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  background-color: var(--tape-cobalt-tint);
+  color: var(--tape-cobalt);
+}
+
+.rc-ledger-title {
+  font-size: clamp(1.35rem, 2.1vw, 1.68rem);
+  line-height: 1.08;
+  color: var(--ink-primary);
+  margin: 0;
+}
+
+.rc-mode-pill {
+  flex-shrink: 0;
+  padding: 0.35rem 0.72rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background-color: var(--bg-chalk);
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rc-mode-pill.is-selected {
+  background-color: var(--tape-cobalt);
+  border-color: var(--tape-cobalt);
+  color: #ffffff;
+}
+
+.rc-bay-preview {
+  border: 1px solid var(--line-crisp);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background-color: var(--bg-obsidian);
+}
+
+.rc-bay-preview-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.rc-bay-preview-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0.85rem;
+  background-color: var(--bg-obsidian);
+  color: var(--ink-on-dark);
+  font-size: 0.82rem;
+}
+
+.rc-bay-address-tag {
+  font-weight: 600;
+}
+
+.rc-bay-coords {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-on-dark-muted);
+}
+
+.rc-ledger-specs {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.rc-ledger-summary {
+  color: var(--ink-secondary);
+  margin: 0;
+  font-size: 0.97rem;
+}
+
+.rc-spec-list {
+  margin: 0;
+  border-top: 1px solid var(--line-crisp);
+}
+
+.rc-spec-row {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: var(--space-3);
+  padding-block: 0.68rem;
+  border-bottom: 1px solid var(--line-crisp);
+  font-size: 0.92rem;
+}
+
+.rc-spec-row dt {
+  font-weight: 600;
+  color: var(--ink-subtle);
+}
+
+.rc-spec-row dd {
+  margin: 0;
+  color: var(--ink-primary);
+}
+
+.rc-route-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.rc-ledger-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+}
+
+.rc-ledger-meta {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-subtle);
+}
+
+/* =========================================================
+   2. ServiceAreaCorridor — SVG Map & Zone Table
+   ========================================================= */
+.rc-corridor-section {
+  background-color: var(--bg-bay);
+}
+
+.rc-corridor-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.rc-corridor-map-card {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sheet);
+}
+
+.rc-corridor-map-header,
+.rc-corridor-map-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 0.7rem 1rem;
+  background-color: var(--bg-obsidian);
+  color: var(--ink-on-dark);
+  font-size: 0.84rem;
+}
+
+.rc-corridor-map-footer {
+  background-color: var(--bg-panel);
+  color: var(--ink-subtle);
+  border-top: 1px solid var(--line-crisp);
+  font-size: 0.8rem;
+}
+
+.rc-corridor-map-title {
+  font-weight: 600;
+}
+
+.rc-corridor-map-coords {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-on-dark-muted);
+}
+
+.rc-corridor-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.rc-svg-ring-label,
+.rc-svg-ring-label-cobalt {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  fill: #374659;
+  letter-spacing: 0.04em;
+}
+
+.rc-svg-ring-label-cobalt {
+  fill: #0A52B8;
+}
+
+.rc-svg-shield {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  fill: #F1F5F9;
+}
+
+.rc-svg-node {
+  cursor: pointer;
+}
+
+.rc-svg-node:focus-visible {
+  outline: none;
+}
+
+.rc-svg-node:focus-visible circle {
+  stroke: #0A52B8;
+  stroke-width: 3px;
+}
+
+.rc-svg-city-label {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  fill: #0F1720;
+}
+
+.rc-svg-city-label.is-hub,
+.rc-svg-city-label.is-selected {
+  fill: #0A52B8;
+  font-weight: 700;
+}
+
+.rc-svg-zip-label {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  fill: #516278;
+}
+
+.rc-corridor-panel {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.rc-zip-lookup-form {
+  display: grid;
+  gap: 0.45rem;
+  padding: var(--space-4);
+  background-color: var(--bg-panel);
+  border: 1px solid var(--line-crisp);
+  border-radius: var(--radius-md);
+}
+
+.rc-zip-lookup-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-2);
+}
+
+.rc-zone-result-box {
+  display: grid;
+  gap: 0.55rem;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line-strong);
+  background-color: var(--bg-panel);
+}
+
+.rc-tier-home_zone {
+  background-color: var(--status-ready-tint);
+  border-color: var(--status-ready);
+}
+
+.rc-tier-extended_zone {
+  background-color: var(--tape-cobalt-tint);
+  border-color: var(--tape-cobalt);
+}
+
+.rc-tier-outer_zone {
+  background-color: var(--lamp-amber-tint);
+  border-color: var(--lamp-amber);
+}
+
+.rc-tier-out_of_range {
+  background-color: var(--status-error-tint);
+  border-color: var(--status-error);
+}
+
+.rc-zone-result-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.rc-zone-city {
+  font-size: 1.05rem;
+  color: var(--ink-primary);
+}
+
+.rc-zone-badge {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.22rem 0.55rem;
+  border-radius: var(--radius-sm);
+  background-color: #ffffff;
+  border: 1px solid var(--line-strong);
+  color: var(--ink-primary);
+}
+
+.rc-zone-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+}
+
+.rc-zone-message {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-primary);
+}
+
+.rc-zone-empty {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--line-strong);
+  background-color: var(--bg-panel);
+  color: var(--ink-secondary);
+  font-size: 0.92rem;
+}
+
+.rc-zone-table-wrap {
+  overflow-x: auto;
+  background-color: var(--bg-panel);
+  border: 1px solid var(--line-crisp);
+  border-radius: var(--radius-md);
+}
+
+.rc-zone-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.rc-zone-table th,
+.rc-zone-table td {
+  padding: 0.68rem 0.8rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line-crisp);
+}
+
+.rc-zone-table tr:last-child td {
+  border-bottom: none;
+}
+
+.rc-zone-table th {
+  background-color: var(--bg-chalk);
+  color: var(--ink-secondary);
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.rc-dropoff-reminder {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background-color: var(--bg-panel);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+}
+
+.rc-dropoff-reminder-text {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+  flex: 1 1 260px;
+}
+
+/* =========================================================
+   3. BookingSheet — Two-Column Coachbuilder Order Sheet
+   ========================================================= */
+.rc-booking-section {
+  background-color: var(--bg-chalk);
+}
+
+.rc-booking-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.9fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.rc-booking-form-col {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.rc-order-group {
+  margin: 0;
+  padding: clamp(1.15rem, 2.2vw, 1.65rem);
+  background-color: var(--bg-panel);
+  border: 1px solid var(--line-crisp);
+  border-radius: var(--radius-md);
+  display: grid;
+  gap: var(--space-4);
+  box-shadow: var(--shadow-sheet);
+}
+
+.rc-order-legend {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  padding-inline: 0.4rem;
+}
+
+.rc-mode-toggle {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.rc-mode-option {
+  display: grid;
+  gap: 0.3rem;
+  text-align: left;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background-color: #ffffff;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.rc-mode-option.is-selected {
+  border-color: var(--tape-cobalt);
+  background-color: var(--tape-cobalt-tint);
+  box-shadow: inset 0 0 0 1px var(--tape-cobalt);
+}
+
+.rc-mode-option-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--ink-primary);
+}
+
+.rc-mode-option-sub {
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+}
+
+.rc-mobile-fields {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.rc-field-grid-address {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 115px;
+  gap: var(--space-3);
+}
+
+.rc-field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.rc-field-label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.rc-input,
+.rc-select,
+.rc-textarea {
+  width: 100%;
+  padding: 0.64rem 0.78rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background-color: #ffffff;
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+}
+
+.rc-input:focus,
+.rc-select:focus,
+.rc-textarea:focus {
+  outline: 2px solid var(--tape-cobalt);
+  outline-offset: 1px;
+  border-color: var(--tape-cobalt);
+}
+
+.rc-select-sm {
+  padding: 0.42rem 0.65rem;
+  font-size: 0.85rem;
+}
+
+.rc-zone-inline-status {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ink-subtle);
+}
+
+.rc-zone-inline-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 0.75rem 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  font-size: 0.88rem;
+}
+
+.rc-zone-inline-banner.is-valid {
+  background-color: var(--status-ready-tint);
+  border-color: var(--status-ready);
+}
+
+.rc-zone-inline-banner.is-out {
+  background-color: var(--status-error-tint);
+  border-color: var(--status-error);
+}
+
+.rc-zone-inline-sub {
+  color: var(--ink-secondary);
+  margin-top: 0.2rem;
+}
+
+.rc-dropoff-panel {
+  padding: 0.95rem 1rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--tape-cobalt-tint);
+  border: 1px solid var(--tape-cobalt);
+  display: grid;
+  gap: 0.35rem;
+}
+
+.rc-dropoff-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: var(--ink-primary);
+}
+
+.rc-dropoff-badge {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-sm);
+  background-color: #ffffff;
+  border: 1px solid var(--tape-cobalt);
+  color: var(--tape-cobalt);
+}
+
+.rc-dropoff-panel-note {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+}
+
+.rc-footprint-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.rc-footprint-btn {
+  display: grid;
+  gap: 0.25rem;
+  text-align: left;
+  padding: 0.68rem 0.78rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background-color: #ffffff;
+  cursor: pointer;
+}
+
+.rc-footprint-btn.is-selected {
+  border-color: var(--tape-cobalt);
+  background-color: var(--tape-cobalt-tint);
+  box-shadow: inset 0 0 0 1px var(--tape-cobalt);
+}
+
+.rc-footprint-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem;
+  font-size: 0.88rem;
+  color: var(--ink-primary);
+}
+
+.rc-footprint-examples {
+  font-size: 0.76rem;
+  color: var(--ink-subtle);
+}
+
+.rc-bay-advisory {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.62rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--lamp-amber-tint);
+  border: 1px solid var(--lamp-amber);
+  font-size: 0.84rem;
+  color: var(--ink-primary);
+}
+
+.rc-addons-list {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.rc-addon-row {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.65rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-crisp);
+  background-color: #ffffff;
+  cursor: pointer;
+}
+
+.rc-addon-row.is-checked {
+  border-color: var(--tape-cobalt);
+  background-color: var(--tape-cobalt-tint);
+}
+
+.rc-addon-row input[type='checkbox'] {
+  margin-top: 0.2rem;
+  accent-color: var(--tape-cobalt);
+}
+
+.rc-addon-body {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.rc-addon-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--ink-primary);
+}
+
+.rc-addon-desc {
+  font-size: 0.8rem;
+  color: var(--ink-subtle);
+}
+
+.rc-addon-price {
+  display: grid;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.86rem;
+  color: var(--ink-primary);
+}
+
+.rc-addon-price small {
+  font-size: 0.74rem;
+  color: var(--ink-subtle);
+}
+
+.rc-slot-row {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.rc-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.rc-slot-btn {
+  display: grid;
+  gap: 0.15rem;
+  text-align: left;
+  padding: 0.65rem 0.8rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background-color: #ffffff;
+  cursor: pointer;
+}
+
+.rc-slot-btn.is-selected {
+  border-color: var(--tape-cobalt);
+  background-color: var(--tape-cobalt);
+  color: #ffffff;
+}
+
+.rc-slot-btn.is-selected .rc-slot-note {
+  color: #DCE8FA;
+}
+
+.rc-slot-btn.is-booked {
+  background-color: var(--bg-bay);
+  border-color: var(--line-crisp);
+  color: var(--ink-subtle);
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+
+.rc-slot-time {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.rc-slot-note {
+  font-size: 0.76rem;
+  color: var(--ink-subtle);
+}
+
+.rc-contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+/* Sticky Build Sheet (Right Column) */
+.rc-booking-summary-col {
+  position: sticky;
+  top: 5.5rem;
+}
+
+.rc-build-sheet {
+  background-color: #ffffff;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  display: grid;
+  gap: var(--space-4);
+  box-shadow: var(--shadow-elevated);
+}
+
+.rc-build-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--line-crisp);
+}
+
+.rc-build-sheet-title {
+  font-size: 1.4rem;
+  margin: 0;
+  color: var(--ink-primary);
+}
+
+.rc-build-mode-tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.55rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--tape-cobalt-tint);
+  color: var(--tape-cobalt);
+}
+
+.rc-build-dl {
+  margin: 0;
+  display: grid;
+  gap: 0.6rem;
+  font-size: 0.88rem;
+}
+
+.rc-build-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+.rc-build-row dt {
+  color: var(--ink-subtle);
+  font-weight: 600;
+}
+
+.rc-build-row dd {
+  margin: 0;
+  color: var(--ink-primary);
+}
+
+.rc-build-sub {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--ink-subtle);
+}
+
+.rc-build-lines {
+  display: grid;
+  gap: 0.45rem;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line-crisp);
+  font-size: 0.9rem;
+}
+
+.rc-build-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  color: var(--ink-secondary);
+}
+
+.rc-build-line-subtotal {
+  padding-top: 0.45rem;
+  border-top: 1px dashed var(--line-crisp);
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.rc-build-total-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-top: var(--space-3);
+  border-top: 2px solid var(--ink-primary);
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.rc-build-total-amount {
+  font-family: var(--font-display);
+  font-size: 2.15rem;
+  line-height: 1;
+  color: var(--tape-cobalt);
+}
+
+.rc-error-banner {
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--status-error-tint);
+  border: 1px solid var(--status-error);
+  color: var(--status-error);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.rc-build-footnote {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--ink-subtle);
+  text-align: center;
+}
+
+/* Confirmed Receipt State */
+.rc-receipt-panel {
+  background-color: #ffffff;
+  border: 1px solid var(--status-ready);
+  border-radius: var(--radius-md);
+  padding: clamp(1.35rem, 3vw, 2.25rem);
+  display: grid;
+  gap: var(--space-5);
+  box-shadow: var(--shadow-elevated);
+}
+
+.rc-receipt-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--line-crisp);
+}
+
+.rc-receipt-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.rc-receipt-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background-color: var(--status-ready-tint);
+  color: var(--status-ready);
+}
+
+.rc-receipt-title {
+  font-size: 1.75rem;
+  margin: 0;
+  color: var(--ink-primary);
+}
+
+.rc-receipt-sub {
+  margin: 0.2rem 0 0;
+  color: var(--ink-secondary);
+}
+
+.rc-code-chip {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  padding: 0.18rem 0.5rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-bay);
+  border: 1px solid var(--line-strong);
+  color: var(--ink-primary);
+}
+
+.rc-receipt-total {
+  font-family: var(--font-display);
+  font-size: 2.3rem;
+  font-weight: 700;
+  color: var(--status-ready);
+}
+
+.rc-receipt-grid {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.rc-receipt-item dt {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-subtle);
+}
+
+.rc-receipt-item dd {
+  margin: 0.2rem 0 0;
+  color: var(--ink-primary);
+  font-weight: 500;
+}
+
+.rc-receipt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+}
+
+/* =========================================================
+   4. DispatchDrawer — Slide-Over Owner Desk
+   ========================================================= */
+.rc-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background-color: rgba(16, 22, 29, 0.58);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.rc-drawer {
+  width: min(560px, 100vw);
+  height: 100%;
+  background-color: var(--bg-panel);
+  border-left: 1px solid var(--line-strong);
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-elevated);
+}
+
+.rc-drawer-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background-color: var(--bg-obsidian);
+  color: var(--ink-on-dark);
+}
+
+.rc-drawer-title {
+  font-size: 1.55rem;
+  margin: 0;
+  color: var(--ink-on-dark);
+}
+
+.rc-drawer-sub {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  color: var(--ink-on-dark-muted);
+}
+
+.rc-drawer-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-dark);
+  background-color: var(--bg-obsidian-raised);
+  color: var(--ink-on-dark);
+  cursor: pointer;
+}
+
+.rc-drawer-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-bottom: 1px solid var(--line-crisp);
+  background-color: var(--bg-chalk);
+}
+
+.rc-drawer-tab {
+  padding: 0.82rem 1rem;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rc-drawer-tab.is-active {
+  background-color: var(--bg-panel);
+  color: var(--tape-cobalt);
+  border-bottom-color: var(--tape-cobalt);
+}
+
+.rc-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-5);
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+
+.rc-drawer-notice {
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.rc-drawer-notice.is-success {
+  background-color: var(--status-ready-tint);
+  border: 1px solid var(--status-ready);
+  color: var(--status-ready);
+}
+
+.rc-drawer-notice.is-error {
+  background-color: var(--status-error-tint);
+  border: 1px solid var(--status-error);
+  color: var(--status-error);
+}
+
+.rc-queue-panel {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.rc-queue-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.rc-queue-count {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink-subtle);
+}
+
+.rc-queue-empty {
+  padding: var(--space-5);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-md);
+  background-color: #ffffff;
+  color: var(--ink-secondary);
+  font-size: 0.92rem;
+}
+
+.rc-queue-empty p {
+  margin: 0;
+}
+
+.rc-queue-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.rc-queue-item {
+  padding: var(--space-4);
+  background-color: #ffffff;
+  border: 1px solid var(--line-crisp);
+  border-radius: var(--radius-md);
+  display: grid;
+  gap: 0.65rem;
+}
+
+.rc-queue-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.rc-queue-item-head > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.rc-queue-mode-badge {
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.16rem 0.5rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--tape-cobalt-tint);
+  color: var(--tape-cobalt);
+}
+
+.rc-queue-price {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--ink-primary);
+}
+
+.rc-queue-item-meta {
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+}
+
+.rc-queue-item-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--line-crisp);
+}
+
+.rc-status-select-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.rc-status-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-subtle);
+}
+
+.rc-settings-form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.rc-settings-rates {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background-color: #ffffff;
+  border: 1px solid var(--line-crisp);
+  border-radius: var(--radius-md);
+}
+
+.rc-settings-subhead {
+  font-size: 1.15rem;
+  margin: 0;
+  color: var(--ink-primary);
+}
+
+.rc-settings-rate-list {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.rc-rate-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: 0.9rem;
+  color: var(--ink-primary);
+}
+
+.rc-rate-input-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+}
+
+.rc-rate-input {
+  width: 92px;
+  text-align: right;
+}
+
+/* =========================================================
+   5. Footer — Grounded Obsidian
+   ========================================================= */
+.rc-footer {
+  background-color: var(--bg-obsidian);
+  color: var(--ink-on-dark);
+  padding-block: clamp(2.75rem, 5vw, 4rem) var(--space-6);
+  border-top: 1px solid var(--line-dark);
+}
+
+.rc-footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 0.8fr);
+  gap: var(--space-6);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.rc-footer-wordmark {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink-on-dark);
+  margin-bottom: var(--space-2);
+}
+
+.rc-footer-address,
+.rc-footer-coords,
+.rc-footer-hours {
+  margin: 0 0 0.35rem;
+  color: var(--ink-on-dark-muted);
+  font-size: 0.92rem;
+}
+
+.rc-footer-coords {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
+.rc-footer-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  color: var(--ink-on-dark);
+}
+
+.rc-footer-heading {
+  font-size: 1.2rem;
+  color: var(--ink-on-dark);
+  margin-bottom: var(--space-3);
+}
+
+.rc-footer-cities {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem 1rem;
+  font-size: 0.9rem;
+  color: var(--ink-on-dark-muted);
+}
+
+.rc-footer-actions {
+  display: grid;
+  gap: 0.55rem;
+  justify-items: start;
+}
+
+.rc-footer-link-btn {
+  background: none;
+  border: none;
+  padding: 0.2rem 0;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--ink-on-dark);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.rc-footer-link-btn:hover {
+  color: var(--tape-cobalt-bright);
+}
+
+.rc-footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-5);
+  font-size: 0.82rem;
+  color: var(--ink-on-dark-muted);
+}
+
+/* =========================================================
+   Responsive Breakpoints
+   ========================================================= */
+@media (max-width: 980px) {
+  .rc-dual-ledger,
+  .rc-corridor-grid,
+  .rc-booking-grid,
+  .rc-footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rc-ledger-col + .rc-ledger-col {
+    border-left: none;
+    border-top: 1px solid var(--line-crisp);
+  }
+
+  .rc-booking-summary-col {
+    position: static;
+  }
+}
+
+@media (max-width: 700px) {
+  .rc-mode-toggle,
+  .rc-field-grid-address,
+  .rc-footprint-grid,
+  .rc-slot-row,
+  .rc-contact-grid,
+  .rc-receipt-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rc-spec-row {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+}
