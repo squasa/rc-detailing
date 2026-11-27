@@ -357,9 +357,13 @@ export function createApp(): Express {
   });
 
   const moduleDir = path.dirname(fileURLToPath(import.meta.url));
-  const cwdDist = path.resolve(process.cwd(), 'dist');
-  const relDist = path.resolve(moduleDir, '..', 'dist');
-  const distDir = fs.existsSync(cwdDist) ? cwdDist : relDist;
+  const candidates = [
+    path.resolve(process.cwd(), 'build'),
+    path.resolve(process.cwd(), 'dist'),
+    path.resolve(moduleDir, '..', 'build'),
+    path.resolve(moduleDir, '..', 'dist'),
+  ];
+  const distDir = candidates.find((dir) => fs.existsSync(dir)) ?? candidates[0];
   if (fs.existsSync(distDir)) {
     app.use(express.static(distDir));
     app.use((req, res, next) => {
